@@ -46,12 +46,24 @@ def index_jds() -> int:
         for jd in load_jds()
         for text_chunk in chunk(jd["text"])
     ]
+
+    with connect_db() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT COUNT(*) FROM jd_chunks")
+            existing_count = cursor.fetchone()[0]
+    if existing_count:
+        return existing_count
+
     embeddings = embed_texts([text for _, text in jd_chunks]) if jd_chunks else []
 
     with connect_db() as connection:
         with connection.cursor() as cursor:
-            # Clear old rows so running this script again does not duplicate them.
-            cursor.execute("TRUNCATE TABLE jd_chunks")
+            # Recheck under a table lock so concurrent app starts do not duplicate rows.
+            cursor.execute("LOCK TABLE jd_chunks IN EXCLUSIVE MODE")
+            cursor.execute("SELECT COUNT(*) FROM jd_chunks")
+            existing_count = cursor.fetchone()[0]
+            if existing_count:
+                return existing_count
             cursor.executemany(
                 "INSERT INTO jd_chunks (source, chunk, embedding) VALUES (%s, %s, %s)",
                 [

@@ -38,5 +38,15 @@ An AI-powered mock interview platform that analyzes a candidate's resume and tar
 ## Setup
 
 1. Create a virtual environment and install packages with `pip install -r requirements.txt`.
-2. Copy `.env.example` to `.env` and add the required keys. Get a free Beyond Presence key from bey.studio and set `BEY_API_KEY`.
+2. Copy `.env.example` to `.env` and add the required keys. Get a free Groq key from console.groq.com, a Beyond Presence key from bey.studio, and set `GROQ_API_KEY`, `BEY_API_KEY`, and `DATABASE_URL`.
 3. Run the app with `streamlit run app.py`.
+
+## Deploy for free
+
+1. Push the project to GitHub.
+2. Go to [share.streamlit.io](https://share.streamlit.io) and select **New app**.
+3. Pick the repository, select the `main` branch, and set the main file to `app.py`.
+4. Open **Advanced settings → Secrets** and paste your `GROQ_API_KEY`, `DATABASE_URL`, and `BEY_API_KEY` values.
+5. Select **Deploy**.
+
+For Neon, create a project, run `CREATE EXTENSION IF NOT EXISTS vector;`, and copy the connection string into `DATABASE_URL`.
