@@ -10,6 +10,7 @@ An AI-powered mock interview platform that analyzes a candidate's resume and tar
 - RAG Retrieval Module: Retrieves relevant job requirements using pgvector similarity search.
 - Question Generator: Generates personalized interview questions using Gemini.
 - Interview Engine: Manages the question-by-question interview flow.
+- avatar.py: Creates and manages a Beyond Presence AI interviewer.
 - Answer Evaluator: Scores answers using a consistent evaluation rubric.
 - Function Calling Module: Converts evaluation results into structured function arguments.
 - Database Module: Stores interview questions, answers, scores, and skill gaps.
@@ -22,6 +23,7 @@ An AI-powered mock interview platform that analyzes a candidate's resume and tar
 | Programming Language | Python |
 | Backend API | FastAPI |
 | Frontend / UI | Streamlit |
+| AI Avatar Interview | Beyond Presence (free plan) |
 | LLM | Google Gemini API (free tier) |
 | Embeddings | Gemini Embedding API (free tier, subject to availability) |
 | AI Integration | Gemini Function Calling |
@@ -32,3 +34,9 @@ An AI-powered mock interview platform that analyzes a candidate's resume and tar
 | Data Validation | Pydantic |
 | Code Repository | GitHub |
 | Deployment | Streamlit Community Cloud |
+
+## Setup
+
+1. Create a virtual environment and install packages with `pip install -r requirements.txt`.
+2. Copy `.env.example` to `.env` and add the required keys. Get a free Beyond Presence key from bey.studio and set `BEY_API_KEY`.
+3. Run the app with `streamlit run app.py`.
