@@ -165,6 +165,10 @@ def apply_dashboard_styles():
         [data-testid="stFileUploader"] section { border: 1px dashed #bfdbfe; border-radius: 12px; background: #fafdff; }
         [data-testid="stMetric"], [data-testid="stExpander"] { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
         [data-testid="stFileUploader"] section { border: 1px dashed #bfdbfe; border-radius: 14px; background: var(--soft); padding: 1rem; }
+        [data-testid="stFileUploader"] { margin-top: 18px; }
+        .st-key-resume_continue { margin-top: 6px; }
+        .st-key-choose { margin-top: 18px; }
+        .st-key-choose [data-testid="stHorizontalBlock"] { gap: 16px; }
         [data-testid="stFileUploader"] section * { color: var(--navy); }
         [data-testid="stFileUploader"] section small, [data-testid="stFileUploader"] section span { color: var(--slate); }
         [data-testid="stFileUploader"] section button { background: #fff; }
@@ -395,7 +399,7 @@ def show_resume_screen():
         "Upload your resume (PDF only, up to 5 MB)",
         type=["pdf"],
     )
-    if st.button("Continue", disabled=uploaded is None):
+    if st.button("Continue", disabled=uploaded is None, key="resume_continue"):
         try:
             with st.spinner("Reading your resume..."):
                 resume_text = read_resume(uploaded)
@@ -435,7 +439,9 @@ def show_resume_screen():
 def show_choose_screen():
     # Let the user choose the video or text interview mode.
     show_chat()
-    left, right = st.columns(2)
+    choose = st.container(key="choose")
+    with choose:
+        left, right = st.columns(2)
     minutes = st.session_state.get("minutes_left")
     blocked = isinstance(minutes, int) and minutes < 2
     with left:
