@@ -452,7 +452,7 @@ def show_choose_screen():
             use_container_width=True,
         )
         st.caption(
-            "Uses up to 2 free avatar minutes. "
+            "Uses up to 3 free avatar minutes. "
             "Allow your microphone when the browser asks."
         )
         if blocked:
@@ -492,9 +492,9 @@ def show_video_screen():
     st.title(f"Your interview, {st.session_state.name}")
     st.write(
         "Allow your microphone when your browser asks. "
-        "The interviewer will greet you and ask 3 short questions, one at a time. "
+        "The interviewer will greet you and ask 2 short questions, one at a time. "
         "Speak your answer, then wait for the next question. "
-        "The interview lasts about 90 seconds and ends by itself after at most 2 minutes."
+        "The interview lasts about two minutes and ends by itself after at most 3 minutes."
     )
     agent_id = st.session_state.agent_id
     html = (
