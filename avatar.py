@@ -43,9 +43,16 @@ def create_interviewer(name, role, questions):
         raise error
     name = clean_one_line(name, 40)
     role = clean_one_line(role, 60)
-    clean_questions = [clean_one_line(question, 400) for question in questions[:3]]
+    generated = [clean_one_line(question, 400) for question in questions[:3]]
+    # Interview shape for the demo: a short self-introduction, the RAG question, then one resume question.
+    clean_questions = [
+        "Please give a short introduction about yourself.",
+        "Can you explain to me what RAG is?",
+        generated[0],
+    ]
     greeting = (
-        f"Hi {name}, welcome to your {role} interview. I'm Rahul. Let's begin."
+        f"Welcome to the interview, {name}. I'm Rahul, your interviewer for the {role} role. "
+        "Let's begin. Please give a short introduction about yourself."
     )
     system_prompt = (
         "You are Rahul, a friendly, professional job interviewer. "
@@ -56,7 +63,7 @@ def create_interviewer(name, role, questions):
         f"2. {clean_questions[1]}\n"
         f"3. {clean_questions[2]}\n\n"
         "Rules you must always follow:\n"
-        "- Right after your greeting, ask question 1.\n"
+        "- Your greeting already asks question 1. After the greeting, stop and wait for the answer.\n"
         "- Ask one question at a time. When you ask, say only the question: "
         "one short sentence, under 20 words.\n"
         "- After asking, stop talking and wait for the candidate to answer. Never interrupt.\n"
